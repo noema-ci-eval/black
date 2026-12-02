@@ -1,15 +1,6 @@
 name: Test
 
-on:
-  push:
-    paths-ignore:
-      - "docs/**"
-      - "*.md"
-
-  pull_request:
-    paths-ignore:
-      - "docs/**"
-      - "*.md"
+on: push
 
 permissions:
   contents: read
@@ -32,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.9", "3.10", "3.11", "3.12.4", "3.13", "pypy-3.9"]
-        os: [ubuntu-latest, macOS-latest, windows-latest]
+        os: [ubuntu-24.04, macOS-latest, windows-latest]
 
     steps:
       - uses: actions/checkout@v5
@@ -74,7 +65,7 @@ jobs:
     needs: main
     if: github.repository == 'psf/black'
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - name: Send finished signal to Coveralls
@@ -91,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macOS-latest]
+        os: [ubuntu-24.04, macOS-latest]
 
     steps:
       - uses: actions/checkout@v5
@@ -108,3 +99,4 @@ jobs:
 
       - name: Format ourselves
         run: python -m black --check src/ tests/
+        
